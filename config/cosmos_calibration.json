@@ -1,0 +1,22 @@
+{
+  "root": ".",
+  "run_id": "cosmos_calibration",
+  "out": "outputs/cosmos_calibration",
+  "logs": "outputs/cosmos_calibration/runtime",
+  "manifest": "outputs/descriptives/postings_checks/postings_build_manifest.json",
+  "cache_db": "work/cache/postings_step1a.duckdb",
+  "sizes": "work/derived/company_size_entity_by_year.parquet",
+  "ipw_input": "work/derived/within_worker/ipw_input.parquet",
+  "weights": "work/derived/weights_US.parquet",
+  "modeled_score": "outputs/modeled_calibration/calibration/calibrated_cell_mean_log_wage_US_excludeFE.csv",
+  "modeled_binary": "outputs/modeled_calibration/modeling/overall_US_adjusted_promotion_binary.csv",
+  "modeled_continuous": "outputs/modeled_calibration/modeling/overall_US_adjusted_promotion_continuous.csv",
+  "diagnostic": "outputs/cosmos_calibration/comparison",
+  "memory": "32GB",
+  "threads": 6,
+  "max_spill": "200GB",
+  "min_available_memory_gb": 24,
+  "min_free_disk_gb": 500,
+  "guard_stat": {},
+  "guard_hash": {}
+}

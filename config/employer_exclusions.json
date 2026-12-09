@@ -1,0 +1,9 @@
+{
+  "additional_excluded_ids": [
+    92793476
+  ],
+  "retained_named_id": [
+    98784324
+  ],
+  "legacy_rule": "See shared/company_pipeline.py: exact normalized parent-name matches union seven fixed IDs; 23 in the frozen input"
+}

@@ -1,0 +1,7 @@
+{
+  "postings_memory_limit": "180GB",
+  "memory_limit": "180GB",
+  "company_memory_limit": "128GB",
+  "max_temp_size": "3TB",
+  "threads": 6
+}

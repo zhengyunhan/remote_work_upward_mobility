@@ -1,0 +1,11 @@
+{
+  "root": ".",
+  "spec": "baseline",
+  "main": "work/derived/model_remote_entry_window3_US.parquet",
+  "weights": "work/derived/weights_US.parquet",
+  "input": "work/derived/model_remote_entry_window3_US.parquet",
+  "out_dir": "outputs/PSM_result",
+  "results_base": "outputs",
+  "labels": "work/derived/industry_labels_US.parquet",
+  "audit_dir": "outputs/model_diagnostics"
+}

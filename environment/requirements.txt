@@ -1,0 +1,13 @@
+# Python 3.12.3; observed production versions, not a claim of cross-platform testing.
+duckdb==2.0.0
+pyarrow==26.0.0
+numpy==2.5.4
+pandas==3.1.0
+scipy==1.18.1
+networkx==3.7
+matplotlib==3.11.2
+pillow==13.0.0
+pymupdf==2.1
+geopandas==1.2.0
+pyproj==3.8.0
+shapely==2.2.0

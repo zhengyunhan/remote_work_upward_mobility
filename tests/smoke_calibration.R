@@ -1,0 +1,10 @@
+suppressPackageStartupMessages({library(data.table);library(fixest);library(jsonlite)})
+root<-Sys.getenv('PROJECT_ROOT');source(file.path(root,'code/05_robustness/cosmos_calibration/calibration_functions.R'))
+set.seed(20261209)
+d<-as.data.table(expand.grid(seniority=1:7,size_bucket=c('1-10','11-50','51-200','201-500','501-1,000','1,001-5,000','5,001-10,000','10,001+'),role_k50=c('A','B','C'),metro_area=c('X','Y','Z'),year=2020:2024,stringsAsFactors=FALSE))
+d[,n_ads:=sample(1:10,.N,TRUE)];d[,mean_log_salary:=9+.15*seniority+.02*as.integer(factor(size_bucket))+.05*as.integer(factor(role_k50))+.03*as.integer(factor(metro_area))+.01*(year-2020)+rnorm(.N,sd=.05)]
+d[,sum_log_salary:=mean_log_salary*n_ads];d<-normalize_calibration(d);fit<-fit_calibration(d);z<-extract_scores(fit,d)
+stopifnot(nrow(z$scores)==56,!anyDuplicated(z$scores[c('seniority','size_bucket')]),all(is.finite(z$scores$posted_score)),z$invariant_error<1e-8)
+idx<-match(paste(d$seniority,d$size_bucket),paste(z$scores$job_seniority,z$scores$size_bucket));stopifnot(!anyNA(idx),abs(weighted.mean(z$scores$posted_score[idx],d$n_ads)-sum(d$sum_log_salary)/sum(d$n_ads))<1e-10)
+out<-file.path(root,'work/calibration_smoke');dir.create(out,recursive=TRUE,showWarnings=FALSE);write.csv(z$scores,file.path(out,'synthetic_scores.csv'),row.names=FALSE)
+write_json(list(status='PASS',synthetic=TRUE,cells=56,contrasts=length(coef(fit)),anchor=z$anchor,FE_exclusion_invariance=z$invariant_error),file.path(out,'validation.json'),auto_unbox=TRUE,pretty=TRUE)

@@ -1,0 +1,23 @@
+{
+  "out": "outputs/descriptive_summaries",
+  "logs": "outputs/descriptive_summaries/runtime",
+  "spill": "work/cache/descriptive_spill",
+  "cache": "work/cache/descriptive_summaries.duckdb",
+  "main": "work/derived/model_remote_entry_window3_US.parquet",
+  "monthly": "work/derived/postings_monthly.parquet",
+  "coverage": "outputs/descriptives/job_entry_coverage_US_2020_2024.csv",
+  "step4_estimates": "outputs/step04_all_estimates.csv",
+  "approved_entity_age": true,
+  "approved_state_region": true,
+  "expected_main": {
+    "n": 40658309,
+    "unique_rows": 40658309,
+    "treated": 1251940,
+    "control": 39406369,
+    "invalid_treatment": 0,
+    "invalid_exposure": 0
+  },
+  "root": ".",
+  "guard_stat": {},
+  "guard_hash": {}
+}

@@ -1,0 +1,65 @@
+{
+  "main_occupations": 150,
+  "geography_count": 107,
+  "geography_definition": "native_Revelio_metropolitan_labels_NOT_official_independent_MSAs",
+  "thin": "-log1p(n_distinct_positive_native_parent_employers_2015_2019)",
+  "parent_fallback": false,
+  "remoteability": "DN_rule_SOC2010_to_2019_conservative_mapped_only_US_2015_2019_position_frequency",
+  "remoteability_scope": "all_US_baseline_starts_including_nonmetro_unmodified_Step11A",
+  "outcomes": [
+    "log_wage_growth",
+    "promotion_at_entry"
+  ],
+  "pre_years": [
+    2015,
+    2016,
+    2017,
+    2018,
+    2019
+  ],
+  "post_years": [
+    2021,
+    2022,
+    2023,
+    2024
+  ],
+  "ddd_excluded_years": [
+    2020
+  ],
+  "event_years": [
+    2015,
+    2016,
+    2017,
+    2018,
+    2019,
+    2020,
+    2021,
+    2022,
+    2023,
+    2024
+  ],
+  "event_reference": 2019,
+  "sensitivity": "exclude_frozen_8_K150_coverage_lt_0.5_DDD_only",
+  "FE": [
+    "origin_metro^previous_k150",
+    "origin_metro^entry_year",
+    "previous_k150^entry_year"
+  ],
+  "clusters": [
+    "origin_metro",
+    "previous_k150"
+  ],
+  "weight": "outcome_specific_n_valid_transitions",
+  "ssc": {
+    "K.adj": true,
+    "K.fixef": "nonnested",
+    "K.exact": false,
+    "G.adj": true,
+    "G.df": "min",
+    "t.df": "min"
+  },
+  "finite_inference": "two_sided_t_min_cluster_minus_1; pretrend_joint_F_4_same_df",
+  "vcov_fix": false,
+  "scope_file": "inputs/aux/ddd_scope.json",
+  "scope_sha256": "99db1113e7123c6d88134c7db4abc3d99c30a6501b7cc873ef04561b1f489b3d"
+}

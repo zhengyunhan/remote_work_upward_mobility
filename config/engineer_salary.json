@@ -1,0 +1,23 @@
+{
+  "root": ".",
+  "scope": "engineer",
+  "source_B3_config": "config/posted_salary.json",
+  "main": "work/derived/model_remote_entry_window3_US.parquet",
+  "weights": "work/derived/weights_US.parquet",
+  "sidecar": "work/derived/posted_salary_matches_US.parquet",
+  "source_b3_input": "work/derived/posted_salary_input.parquet",
+  "model_input": "work/derived/posted_salary_engineer.parquet",
+  "used_row_ids": "work/derived/salary_engineer_members.parquet",
+  "results_dir": "outputs/engineer_salary",
+  "audit_dir": "outputs/engineer_salary/audit",
+  "run_dir": "outputs/engineer_salary/runtime",
+  "prepare_validation": "outputs/engineer_salary/prepare_validation.json",
+  "baseline_engineer_wage_result": "./outputs/PSM_effects/log_wage_growth/hetero_engineerRole_US.csv",
+  "engineer_balance_reference": "inputs/reference/engineer_balance.json",
+  "guard_stat": {},
+  "guard_hash": {},
+  "guard_sha256": {},
+  "input_stats": {},
+  "specification": "engineer_posted_salary",
+  "enable_engineer": true
+}

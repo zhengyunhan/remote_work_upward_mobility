@@ -1,0 +1,15 @@
+{
+  "root": ".",
+  "spec": "threshold08",
+  "main": "work/derived/threshold08/main.parquet",
+  "weights": "work/derived/threshold08/weights.parquet",
+  "input": "work/derived/threshold08/main.parquet",
+  "out_dir": "outputs/threshold08/PSM_result",
+  "results_base": "outputs/threshold08",
+  "labels": "work/derived/threshold08/labels.parquet",
+  "audit_dir": "outputs/model_diagnostics",
+  "baseline_main": "work/derived/model_remote_entry_window3_US.parquet",
+  "run_dir": "outputs/threshold08/runtime",
+  "prepare_validation": "outputs/threshold08/prepare_validation.json",
+  "constraints": "Frozen paper specification; no additional trimming or thresholds"
+}

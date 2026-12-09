@@ -1,0 +1,18 @@
+{
+  "root": ".",
+  "spec": "december_exclusion",
+  "main": "work/derived/december_exclusion/main.parquet",
+  "weights": "work/derived/december_exclusion/weights.parquet",
+  "input": "work/derived/december_exclusion/main.parquet",
+  "out_dir": "outputs/december_exclusion/PSM_result",
+  "results_base": "outputs/december_exclusion",
+  "labels": "work/derived/december_exclusion/labels.parquet",
+  "audit_dir": "outputs/december_exclusion/model_diagnostics",
+  "baseline_main": "work/derived/model_remote_entry_window3_US.parquet",
+  "baseline_weights": "work/derived/weights_US.parquet",
+  "posting_nearest_cache": "work/cache/merge_step2.duckdb",
+  "temp": "work/cache/december_exclusion",
+  "logs": "outputs/december_exclusion/runtime",
+  "guard_stat": {},
+  "guard_hash": {}
+}

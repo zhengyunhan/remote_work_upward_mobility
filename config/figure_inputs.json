@@ -1,0 +1,11 @@
+{
+  "root": ".",
+  "out": "outputs/figure_inputs",
+  "logs": "outputs/figure_inputs/runtime",
+  "temp": "work/cache/figure_inputs",
+  "main": "work/derived/model_remote_entry_window3_US.parquet",
+  "postings": "work/derived/postings_monthly.parquet",
+  "geographic_lookup": "inputs/aux/linkedin_msa_to_counties_m2024.csv",
+  "guard_hash": {},
+  "guard_stat": {}
+}

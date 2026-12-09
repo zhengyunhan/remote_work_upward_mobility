@@ -1,0 +1,22 @@
+{
+  "dingel_neiman": {
+    "file": "inputs/aux/dingel_neiman_occupation.csv",
+    "url": "https://raw.githubusercontent.com/jdingel/DingelNeiman-workathome/3ebab4f646ed45b01162ecd7794f00a518932c53/occ_onet_scores/output/occupations_workathome.csv",
+    "sha256": "42ff3ae084478b554526671710b53a16d39f88c3eebb24f56f46372d7243bd40",
+    "required_fields": [
+      "onetsoccode",
+      "teleworkable"
+    ],
+    "column_choice": "rule-based teleworkable, not teleworkable_manual"
+  },
+  "crosswalk": {
+    "file": "inputs/aux/onet_2010_2019_crosswalk.csv",
+    "url": "https://www.onetcenter.org/taxonomy/2019/walk/2010_to_2019_Crosswalk.csv?fmt=csv",
+    "sha256": "8f026a33134bfde5770308d1c6117cf70d9dd41c2b3467e6dd271d65bdeecc5a",
+    "required_fields": [
+      "O*NET-SOC 2010 Code",
+      "O*NET-SOC 2019 Code"
+    ]
+  },
+  "license_note": "Obtain external data under their own terms. No upstream datasets or source code are redistributed by this configuration."
+}

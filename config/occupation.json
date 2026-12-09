@@ -1,0 +1,38 @@
+{
+  "root": ".",
+  "run_id": "occupation",
+  "out": "outputs/occupation",
+  "logs": "outputs/occupation/runtime",
+  "temp": "work/cache/occupation",
+  "input": "work/derived/employer_controls.parquet",
+  "role_input": "work/derived/within_worker/ipw_input.parquet",
+  "weights": "work/derived/weights_US.parquet",
+  "baseline_files": {
+    "log_wage_growth": "outputs/employer_controls/5B/log_wage_growth_M1_baseline.csv",
+    "promotion_at_entry": "outputs/employer_controls/5B/promotion_at_entry_M1_baseline.csv",
+    "curr_pagerank_z": "outputs/employer_controls/5B/curr_pagerank_z_M1_baseline.csv",
+    "curr_parent_headcount": "outputs/employer_controls/5B/curr_parent_headcount_M1_baseline.csv",
+    "cross_metro_move": "outputs/employer_controls/5B/cross_metro_move_M1_baseline.csv"
+  },
+  "legacy_files": {
+    "log_wage_growth": "inputs/reference/occupation_year/log_wage_growth/overall_roleK50YearFE_US.csv",
+    "promotion_at_entry": "inputs/reference/occupation_year/promotion_at_entry/overall_roleK50YearFE_US.csv",
+    "curr_pagerank_z": "inputs/reference/occupation_year/curr_pagerank_z/overall_roleK50YearFE_US.csv",
+    "curr_parent_headcount": "inputs/reference/occupation_year/curr_parent_headcount/overall_roleK50YearFE_US.csv",
+    "cross_metro_move": "inputs/reference/occupation_year/cross_metro_move/overall_roleK50YearFE_US.csv"
+  },
+  "legacy_code": "code/05_robustness/prior_occupation_formula.R",
+  "outcomes": [
+    "log_wage_growth",
+    "promotion_at_entry",
+    "curr_pagerank_z",
+    "curr_parent_headcount",
+    "cross_metro_move"
+  ],
+  "resources": {
+    "threads": 6,
+    "R_vector_heap": "45G",
+    "min_free_memory_GB": 24,
+    "min_free_disk_GB": 500
+  }
+}

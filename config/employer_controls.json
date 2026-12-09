@@ -1,0 +1,15 @@
+{
+  "root": ".",
+  "run_id": "employer_controls",
+  "out": "outputs/employer_controls",
+  "logs": "outputs/employer_controls/runtime",
+  "input": "work/derived/employer_controls.parquet",
+  "members": "work/derived/employer_members",
+  "main": "work/derived/model_remote_entry_window3_US.parquet",
+  "weights": "work/derived/weights_US.parquet",
+  "baseline": "outputs/main_reference.csv",
+  "baseline_source": "outputs/main_reference.csv",
+  "temp": "work/cache/employer_controls",
+  "guard_stat": {},
+  "guard_hash": {}
+}

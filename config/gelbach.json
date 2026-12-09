@@ -1,0 +1,22 @@
+{
+  "root": ".",
+  "run_id": "gelbach",
+  "out": "outputs/gelbach",
+  "data_version": "work/derived/gelbach",
+  "logs": "outputs/gelbach/runtime",
+  "temp_dir": "work/cache/gelbach",
+  "main": "work/derived/model_remote_entry_window3_US.parquet",
+  "weights": "work/derived/weights_US.parquet",
+  "postings": "work/derived/postings_monthly.parquet",
+  "mapping_glob": "inputs/revelio/company_mapping/parquet/*.parquet",
+  "availability": "work/derived/remote_availability.parquet",
+  "gelbach_out": "outputs/gelbach/contributions",
+  "baseline": "outputs/PSM_effects/log_wage_growth/overall_US.csv",
+  "threads": 6,
+  "memory_limit": "32GB",
+  "max_temp": "200GB",
+  "expected_ipw_n": 32248653,
+  "guard_stat": {},
+  "guard_hash": {},
+  "mapping_sources": {}
+}

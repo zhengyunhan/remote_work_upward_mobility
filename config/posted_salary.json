@@ -1,0 +1,30 @@
+{
+  "root": ".",
+  "scope": "overall",
+  "main": "work/derived/model_remote_entry_window3_US.parquet",
+  "weights": "work/derived/weights_US.parquet",
+  "salary_monthly": "work/derived/postings_salary_monthly.parquet",
+  "salary_producer_manifest": "outputs/descriptives/postings_checks/postings_build_manifest.json",
+  "sidecar": "work/derived/posted_salary_matches_US.parquet",
+  "model_input": "work/derived/posted_salary_input.parquet",
+  "cache_db": "work/cache/salary_match.duckdb",
+  "temp_dir": "work/cache/salary_spill",
+  "memory_limit": "96GB",
+  "max_temp": "1TB",
+  "threads": 6,
+  "results_dir": "outputs/posted_salary",
+  "audit_dir": "outputs/posted_salary/audit",
+  "run_dir": "outputs/posted_salary/runtime",
+  "prepare_validation": "outputs/posted_salary/prepare_validation.json",
+  "expected_main_n": 40658309,
+  "expected_ipw": {
+    "n": 32248653,
+    "treated": 1043785,
+    "control": 31204868
+  },
+  "baseline_wage_result": "./outputs/PSM_effects/log_wage_growth/overall_US.csv",
+  "guard_stat": {},
+  "guard_hash": {},
+  "input_stats": {},
+  "guard_sha256": {}
+}
