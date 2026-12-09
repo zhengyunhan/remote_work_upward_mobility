@@ -1,4 +1,4 @@
-"""Permanent Figure2 statistics/plot definitions; no model or IPW code."""
+"""Descriptive outcome statistics and plotting definitions for Figure 2."""
 import numpy as np
 import pandas as pd
 import matplotlib

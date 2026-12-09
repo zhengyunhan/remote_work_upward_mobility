@@ -16,7 +16,7 @@ suppressPackageStartupMessages({
 
 set.seed(42)
 
-# Step9 path/config adaptation and instrumentation; scientific caller definitions retained.
+# Configuration, paths, and run-state logging.
 cfg <- jsonlite::fromJSON(Sys.getenv("STEP9_CONFIG"))
 source(file.path(cfg$root,"code/shared/supplement_runtime.R"))
 Sys.setenv(STEP9_WEIGHTS=cfg$weights)
@@ -286,7 +286,7 @@ readr::write_csv(pred_sample, out_csv_pred)
 logi("  [Saved] sample (exclude FE) -> %s", out_csv_pred)
 
 # =========================
-# Step 7: Write a small note so future-you remembers what this file means
+# Step 7: Save calibration definitions and output metadata
 # =========================
 note_lines <- c(
   "Calibration method version: structural_FE_subtracted_common_anchor_v1",

@@ -1,7 +1,7 @@
 #!/usr/bin/env Rscript
-# Figure 4F-J: regional heterogeneity, US overall ATT weights only.
-# 4F-I: previous-job MSA tech-employment-share quartiles (4 outcomes).
-# 4J: previous-job MSA median-rent quartiles (cross-metro move only).
+# Regional heterogeneity using overall ATT weights.
+# Four outcomes use previous-area tech-employment-share quartiles.
+# Cross-metro job change uses previous-area median-rent quartiles.
 # No industry terciles, employment-size quartiles, or unused outcome x quartile combinations.
 # IMPORTANT: MSA quartile construction preserves the original script's method:
 # mean of each MSA's auxiliary variable across job-entry records, then ntile(..., 4).
@@ -21,7 +21,7 @@ source(file.path(Sys.getenv("PROJECT_ROOT", "."), "code/shared/model_runtime.R")
 
 # ------------------------- Paths -------------------------
 # Retain the original output layout until you unify paths across the full pipeline.
-# Main input is the new US modeling table in the rebuild directory.
+# Main input is the prepared U.S. job-entry table.
 base_dir <- Sys.getenv("STEP4_RESULTS_BASE", "./outputs")
 prep_dir   <- file.path(base_dir, "PSM_result", "PSM_data")
 out_root   <- file.path(base_dir, "region_heterogeneity_quartiles")

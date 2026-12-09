@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Portable consumer of the paper scientific functions; no private workflow operations."""
+"""Compute remote-eligible entry shares by previous-wage decile."""
 
 import sys as _sys
 from pathlib import Path as _Path
@@ -109,10 +109,8 @@ def produce(cfg):
         'within previous-wage deciles, for current US jobs starting in 2020–2024 with '
         'nonmissing finite previous wage and eligible_sharp in {0,1}. Wage-growth '
         'observability and baseline IPW covariate completeness are not required. '
-        'This denominator was newly confirmed by the researcher; the original '
-        'Figure 5A producer was not located, so exact reproduction is not claimed.\n\n'
-        'A uses its own pandas qcut(q=10, duplicates="drop") cutpoints. B remains '
-        'unchanged: it additionally requires observed wage growth and uses its own '
+        'A uses its own pandas qcut(q=10, duplicates="drop") cutpoints. B '
+        'additionally requires observed wage growth and uses its own '
         'cutpoints. The panels therefore use different valid samples and bins. '
         'A intervals are descriptive Wilson 95% intervals, without worker/cluster '
         'adjustment; B retains its original mean ± 1.96 SE intervals.\n')

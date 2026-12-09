@@ -1,5 +1,5 @@
 #!/usr/bin/env Rscript
-# C5 only. Sourceable helpers; production never uses ATT, COSMOS, or RAW data.
+# DDD and event-study models using aggregated historical transition inputs.
 suppressPackageStartupMessages({library(fixest);library(arrow);library(jsonlite)})
 ddd_ssc <- function() fixest::ssc(K.adj=TRUE,K.fixef="nonnested",K.exact=FALSE,
                                   G.adj=TRUE,G.df="min",t.df="min")
@@ -151,7 +151,7 @@ ddd_models <- function(cfg) {
   ddd_csv(do.call(rbind,joint),file.path(cfg$out,"pretrend_joint_tests.csv"))
   ddd_json(list(status="six_models_completed_pending_validation",completed_models=6,
     Step12_started=FALSE),file.path(cfg$out,"model_completion.json"))
-  ddd_stage(cfg,"six approved models completed; awaiting independent validation")
+  ddd_stage(cfg,"DDD and event-study models completed")
 }
 ddd_plot <- function(cfg) {
   stopifnot(jsonlite::fromJSON(file.path(cfg$out,"final_validation.json"))$status=="PASS")

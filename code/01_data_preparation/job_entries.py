@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build approved Step 2 inputs with one cached career history and isolated DDD exports."""
+"""Construct job-entry records, previous-job links, and historical transition exports."""
 
 # Portable sibling-module lookup; no external project checkout is needed.
 import sys as _sys
@@ -27,7 +27,7 @@ CORE_WHERE = """has_sufficient_posts=1 AND remote_share_single IS NOT NULL
 COHORT = "country='United States' AND startdate>=DATE '2020-01-01' AND startdate<DATE '2025-01-01'"
 HISTORY_NAMES = ['positions','role_lookup','positions_enriched','entries','entries_with_prev','entries_outcomes']
 CAREER_ORDER = 'startdate, enddate, position_id NULLS LAST'
-# Only these relations are invariant to the approved predecessor-order repair.
+# These cached relations are independent of predecessor ordering.
 # In particular, never reuse outcomes, prior treatment, company subsets, or sizes.
 REUSE_HISTORY = {'positions','role_lookup','raw_region_counts','normalized_region_counts',
                  'entries','ddd_baseline_jobs'}
@@ -400,13 +400,13 @@ def main(argv=None):
                     raise ValueError('Reuse model sources/window/completion mismatch')
                 cache.reuse_model_validated = True
             cache.save();model(cache,sql,cfg)
-        stage('Step2 '+args.stage+' complete',history_complete=state.get('history_complete'),model_complete=state.get('model_complete'))
+        stage('Job-entry '+args.stage+' complete',history_complete=state.get('history_complete'),model_complete=state.get('model_complete'))
     finally:
         con.close()
 
 
 def queries(cfg, window_months):
-    # Established SQL definitions; only additive Step 2 fields and semijoins.
+    # SQL definitions for career history, matching, and analysis variables.
     pos_glob, role_parquet = cfg['positions_glob'], cfg['role_lookup']
     postings_parquet, user_glob = cfg['postings_monthly'], cfg['user_glob']
     map_glob = cfg['company_mapping_glob']

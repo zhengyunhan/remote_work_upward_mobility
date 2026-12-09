@@ -1,5 +1,5 @@
 #!/usr/bin/env Rscript
-# Rebuild-2610: one US-overall ATT fit, with the original sample and model.
+# Estimate overall ATT weights for the U.S. analysis sample.
 suppressPackageStartupMessages({
   library(WeightIt); library(cobalt); library(pROC); library(readr)
   library(dplyr); library(ggplot2); library(tidyr); library(arrow)

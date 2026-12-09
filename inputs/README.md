@@ -1,3 +1,7 @@
-# External inputs only
+# Input data
 
-This directory intentionally contains no real data. Configure licensed Revelio2610updated under `inputs/revelio` or `REVELIO_DATA_ROOT`; auxiliary mappings under `inputs/aux`; reproduction-check summary references under `inputs/reference`. Exact dataset/schema/permission requirements are described in DATA_DICTIONARY.md. Do not publish copied data, real row IDs, individual PS/weights, user profiles, microdata, model caches or sensitive logs.
+The analysis requires licensed Revelio Labs data (October 2026 snapshot) and additional occupational and geographic datasets.
+
+Input paths can be configured in the relevant files under `config/`. The data-preparation scripts also accept the `REVELIO_DATA_ROOT` environment variable to specify the location of Revelio Labs data.
+
+See [DATA_DICTIONARY.md](../DATA_DICTIONARY.md) for the required variables, data formats, and sources.

@@ -1,4 +1,4 @@
-"""Isolated Step9D paths, recoverable checkpoints and readonly input guards."""
+"""Paths, checkpoints, and input-integrity checks for advertised-salary calibration."""
 
 # Portable sibling-module lookup; no external project checkout is needed.
 import sys as _sys

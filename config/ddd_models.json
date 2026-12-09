@@ -15,7 +15,7 @@
   "thin": "-log1p(n_distinct_positive_native_parent_employers_2015_2019)",
   "parent_fallback": false,
   "remoteability": "DN_rule_SOC2010_to_2019_conservative_mapped_only_US_2015_2019_position_frequency",
-  "remoteability_scope": "all_US_baseline_starts_including_nonmetro_unmodified_Step11A",
+  "remoteability_scope": "US baseline job starts, 2015–2019, including nonmetropolitan areas",
   "outcomes": [
     "log_wage_growth",
     "promotion_at_entry"
@@ -79,5 +79,5 @@
   "scope_file": "inputs/aux/ddd_scope.json",
   "scope_sha256": "99db1113e7123c6d88134c7db4abc3d99c30a6501b7cc873ef04561b1f489b3d",
   "run_other_analyses": false,
-  "source_data_version": "Revelio2610updated_US_transitions_2015_2024"
+  "source_data_version": "Revelio Labs data (October 2026 snapshot)"
 }

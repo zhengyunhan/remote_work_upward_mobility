@@ -63,7 +63,7 @@ def prepare(cfg,stage_file=None):
     if cfg.get('expected_ipw') is not None:assert ipw==cfg['expected_ipw'],(ipw,cfg['expected_ipw'])
     stage('salary monthly projection; preserve observed-subset geography and original cell means')
     c.read_parquet(cfg['salary_monthly']).create_view('salary_input')
-    # No per-advertisement positivity filter or re-aggregation: Step1A AVG is immutable.
+    # Use the monthly salary mean without changing its advertisement-level aggregation.
     c.execute("""CREATE TABLE salary_scope AS SELECT rcid,role_k50,country,metro_area,
       make_date(year,month,1) ym,posting_salary,n_salary_obs
       FROM salary_input WHERE country='United States'

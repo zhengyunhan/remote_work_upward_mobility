@@ -1,44 +1,43 @@
 # Remote-eligible job transitions reveal alternative pathways to upward career mobility
 
-Analysis code for the October 2026 data version of the study. The repository is **code-only**: it does not distribute Revelio Labs data, person-level derivatives, propensity scores, ATT weights, fitted models, research-result archives or Source Data. The old `data.zip` is not an input to this code.
+## Research overview
+
+This repository contains the analysis code accompanying the study *Remote-eligible job transitions reveal alternative pathways to upward career mobility*. It includes scripts for data preparation, statistical analyses, robustness checks, and figure generation.
+
+The main analysis examines U.S. job entries in 2020–2024 using ATT weighting and fixed-effects regressions. Supplementary analyses include employer and occupation controls, salary calibration, within-individual comparisons, market–occupation triple differences, event studies, and Gelbach decomposition.
+
+## Code structure
+
+| Directory | Contents |
+|---|---|
+| `code/01_data_preparation` | Employer measures, job-entry events, and previous-job linkage |
+| `code/02_remote_eligibility` | Monthly posting summaries and remote-eligibility matching inputs |
+| `code/03_att_weighting` | Propensity scores, ATT weights, and covariate balance |
+| `code/04_main_models` | Main outcomes and heterogeneity analyses |
+| `code/05_robustness` | Alternative specifications and supplementary analyses |
+| `code/06_ddd_event_study` | Historical market–occupation triple differences and event studies |
+| `code/07_gelbach` | Gelbach decomposition and wage-decile summaries |
+| `code/08_figures` | Figures generated from numerical summary tables |
 
 ## Data access
 
-Obtain the licensed Revelio Labs position histories, user attributes, company mappings and COSMOS job postings directly under an appropriate agreement. Obtain occupational crosswalks, Dingel–Neiman remoteability inputs and geographic/regional auxiliary resources separately. See [DATA_DICTIONARY.md](DATA_DICTIONARY.md) for field contracts. No right to redistribute these data is granted by the software license.
+The study uses licensed Revelio Labs data (October 2026 snapshot). Researchers must obtain access from Revelio Labs and acquire the occupational and geographic datasets needed for their analysis. See [DATA_DICTIONARY.md](DATA_DICTIONARY.md) for variables, formats, and sources.
 
-## Structure
+## Requirements
 
-1. `code/01_data_preparation`: employer metrics, deterministic career histories and previous-job linkage.
-2. `code/02_remote_eligibility`: classified posting monthlies and descriptive summaries.
-3. `code/03_att_weighting`: propensity-score estimation, ATT weighting and balance.
-4. `code/04_main_models`: five outcome-specific FE models and heterogeneity.
-5. `code/05_robustness`: employer/occupation FE, matching restrictions, salary calibration and pairs.
-6. `code/06_ddd_event_study`: independent historical market–occupation design.
-7. `code/07_gelbach`: common-sample decomposition and previous-wage deciles.
-8. `code/08_figures`: consumers of numerical summaries; no estimation is triggered by plotting.
+The recorded analysis environment uses Python 3.12.3 and R 4.5.3, including fixest 0.14.2. See [environment/README.md](environment/README.md) for pinned dependencies and installation instructions. Set `RSCRIPT` to the intended Rscript executable if it is not on your PATH.
 
-## Environment
+## Usage
 
-Python 3.12 and R 4.5.3 with fixest 0.14.2 are the recorded analysis environment. See `environment/README.md` for dependencies and installation limitations. Set `RSCRIPT` to the intended Rscript binary if it is not first on PATH.
-
-## Synthetic example
-
-From the repository root in the configured environment, run these commands once in a fresh work directory:
+Run commands from the repository root. The following example uses synthetic data:
 
 ```sh
 python run.py synthetic --out work/synthetic --rows 12000
 python run.py smoke-data
 python run.py smoke-models work/synthetic/main_missing.parquet
-PROJECT_ROOT="$PWD" "${RSCRIPT:-Rscript}" tests/smoke_ddd.R --fixture work/smoke_ddd
-PROJECT_ROOT="$PWD" "${RSCRIPT:-Rscript}" tests/smoke_calibration.R
-python tests/smoke_figures.py
 ```
 
-All generated observations and estimates are synthetic. They are not the paper's data or estimates. Generated files are ignored by Git and must not be committed.
-
-## Licensed-data entry points
-
-Configure paths in `config/` and prepare the data contracts before running analysis. Examples:
+For licensed-data analyses, configure input and output paths under `config/`:
 
 ```sh
 python run.py att --config config/main.json --check-inputs
@@ -47,18 +46,14 @@ python run.py att --config config/main.json
 python run.py main --config config/main.json
 ```
 
-The first command checks paths and main Parquet field names without reading rows. It should fail with an explanatory message when licensed inputs are absent. `--dry-run` prints the intended invocation without estimating anything. Full preparation and supplementary commands are documented in [REPRODUCIBILITY.md](REPRODUCIBILITY.md).
+`--check-inputs` checks required files and fields; `--dry-run` displays the command without executing it. Use a fresh output directory for each run. See [REPRODUCIBILITY.md](REPRODUCIBILITY.md) for the full execution order and supplementary commands.
 
-## Interpretation and validation
+## Reproducibility
 
-The primary estimates are ATT-weighted conditional associations. They are not presented as causal effects. Individual outcomes retain their own valid samples. DDD/event-study models use a separate historical sample and outcome-count weights, not baseline ATT weights.
+Static checks and synthetic tests have been run in the recorded analysis environment. An independent full-data reproduction has not been performed. Empirical reproduction requires licensed inputs and server-scale resources; synthetic examples illustrate the workflow rather than reproduce the paper's estimates.
 
-Syntax, synthetic numerical tests, production-specification comparisons and checks against frozen summaries are different validation levels. A new full-data independent reproduction has not been performed. The synthetic tests are runnable without licensed observations; a full empirical rerun requires licensed inputs and substantial computing resources.
-
-## Figures
-
-[FIGURES.md](FIGURES.md) identifies numerical plotting inputs and external illustration/cartographic dependencies. Exact final illustration assembly and licensed map/network assets are not supplied. Their absence does not change the underlying model formulas or numerical tables, but prevents an out-of-the-box copy of every final figure.
+See [DDD_REPRODUCTION.md](DDD_REPRODUCTION.md) for historical-sample construction and [FIGURES.md](FIGURES.md) for figure inputs and external artwork requirements.
 
 ## License
 
-Software is released under the MIT License, copyright 2026 Zheng Yunhan. Third-party software and external data retain their own licenses. Source Data are handled separately from this repository.
+The code is licensed under the [MIT License](LICENSE), copyright 2026 Yunhan Zheng. External datasets and third-party software retain their own licenses.

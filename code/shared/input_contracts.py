@@ -9,7 +9,7 @@ def config(path,root):
  d=json.loads(p.read_text())
  if 'scope_file' in d:
   p=Path(root)/d['scope_file']
-  if not p.is_file():raise InputContractError(f'Authorized DDD scope file missing: {d["scope_file"]}; obtain the frozen geographic/occupation scope described in DATA_DICTIONARY.md')
+  if not p.is_file():raise InputContractError(f'DDD scope file missing: {d["scope_file"]}; generate it with code/06_ddd_event_study/build_scope.py as described in DDD_REPRODUCTION.md')
   z=json.loads(p.read_text());h=hashlib.sha256(json.dumps(z,sort_keys=True,separators=(',',':')).encode()).hexdigest()
   if h!=d['scope_sha256']:raise InputContractError('DDD scope fingerprint differs from the frozen research design; do not substitute categories')
   d.update(z)

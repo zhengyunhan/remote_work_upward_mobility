@@ -1,4 +1,4 @@
-# Approved C1 extension of 5_1; no execution on source and no baseline refits.
+# Employer fixed-effect and employer-characteristic sensitivity models.
 suppressPackageStartupMessages({library(data.table)})
 step5_cfg <- function() jsonlite::fromJSON(Sys.getenv("STEP5_CONFIG"), simplifyVector=TRUE)
 step5_clean <- function(dd, outcome, ctrl, extra_FE=NULL) {

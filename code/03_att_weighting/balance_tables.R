@@ -38,8 +38,8 @@ t0 <- tic()
 d0 <- readRDS(in_rds)
 logi("Loaded d0: n=%s cols=%s (%.1fs)", nrow(d0), ncol(d0), toc(t0))
 
-# Step 3 closeout can verify the RDS against the narrow Step 4 input while
-# reusing this already-loaded sample. This does not change table calculations.
+# Verify the saved analysis sample against the narrow weight table using
+# the already-loaded data.
 weights_check <- Sys.getenv("IPW_VALIDATE_WEIGHTS")
 if (nzchar(weights_check)) {
   w_check <- arrow::read_parquet(weights_check, col_select = c("row_id", "w", "ps"))

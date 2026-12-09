@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Published weighted PageRank kernels; fixed reviewed employer-ID exclusions."""
+"""Weighted employer PageRank with the specified employer-ID exclusions."""
 
 # Portable sibling-module lookup; no external project checkout is needed.
 import sys as _sys

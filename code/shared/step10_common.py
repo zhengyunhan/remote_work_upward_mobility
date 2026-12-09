@@ -1,4 +1,4 @@
-"""Step10 recoverable state, readonly input guards, bounded DuckDB connection."""
+"""Run-state logging, input-integrity checks, and DuckDB resource settings."""
 
 # Portable sibling-module lookup; no external project checkout is needed.
 import sys as _sys

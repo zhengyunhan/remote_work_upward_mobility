@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Promote only the researcher-approved Step11A exposures; no RAW or job data."""
+"""Prepare outcome-specific DDD inputs using the fixed exposures and geographic scope."""
 
 # Portable sibling-module lookup; no external project checkout is needed.
 import sys as _sys
@@ -32,7 +32,7 @@ def prepare(cfg):
     assert len(cfg['metros'])==len(set(cfg['metros']))==107
     assert len(cfg['low_coverage_k150'])==8 and cfg['parent_fallback'] is False
     c=duckdb.connect();c.execute('SET threads=6');c.execute("SET memory_limit='16GB'")
-    stage(cfg,'promoting approved fixed Step11A exposures; preserving native keys')
+    stage(cfg,'preparing fixed DDD exposures with native geographic keys')
     for t,p in [('s',cfg['source_panel']),('b',cfg['source_thickness']),('r',cfg['source_remoteability'])]:
         c.execute(f'CREATE VIEW {t} AS SELECT * FROM read_parquet({q(p)})')
     c.execute('CREATE TABLE metro_scope(origin_metro VARCHAR PRIMARY KEY)')
@@ -62,7 +62,7 @@ def prepare(cfg):
       FROM s INNER JOIN metro_scope USING(origin_metro)
       LEFT JOIN exposure_r e USING(previous_k150)
       LEFT JOIN exposure_thin t USING(origin_metro,previous_k150)''')
-    # Prove the promotion of candidates to approved R/Thin has no new definition.
+    # Verify that model-input exposures equal their historical-stage values.
     assert c.execute('''SELECT count(*) FROM metro_all WHERE
       approved_R IS DISTINCT FROM remoteability_mapped_only_candidate OR
       approved_mapping_coverage IS DISTINCT FROM mapping_coverage OR
@@ -135,7 +135,7 @@ def prepare(cfg):
     save(out/'prepared_input_manifest.json',dict(run_id=cfg['run_id'],source_data_version=cfg['source_data_version'],
         outputs=outputs,source_panel=cfg['source_panel'],authorization=cfg['authorization'],
         R_scope=cfg['remoteability_scope'],geography=cfg['geography_definition'],regression_executed=False))
-    guards(cfg);c.close();stage(cfg,'approved Step11B narrow cell panels ready')
+    guards(cfg);c.close();stage(cfg,'DDD model inputs ready')
 
 
 if __name__=='__main__':

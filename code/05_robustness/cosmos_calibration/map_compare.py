@@ -57,7 +57,7 @@ def main(cfg):
     assert c.execute('SELECT count(*) FROM mapped').fetchall()[0][0]==32248653
     controls=['eligible_sharp','w','f_prob','log_prev_wag','prev_pagerank_z','log_prev_parent_headcount',
       'prev_seniority','ethnicity_predicted','prev_role_k50','prev_naics2','prev_metro_area','entry_year']
-    # These are the unchanged Step9C complete-case variables and ordered seniority coding.
+    # Modeled-salary calibration complete-case variables and ordered seniority coding.
     controls_ok=' AND '.join(x+' IS NOT NULL' for x in controls)+' AND prev_seniority BETWEEN 1 AND 7'
     oldmask='('+controls_ok+' AND modeled_change IS NOT NULL AND modeled_promotion IS NOT NULL)'
     newmask='('+oldmask+' AND posted_change IS NOT NULL AND posted_promotion IS NOT NULL AND promotion_at_entry IS NOT NULL)'

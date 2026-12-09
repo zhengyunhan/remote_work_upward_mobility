@@ -1,4 +1,4 @@
-# Pure code cells from the approved notebook; no outputs or legacy RAW cells.
+# Descriptive summaries for prepared job entries and monthly posting cells.
 import sys
 from pathlib import Path
 root=next(p for p in Path(__file__).resolve().parents if (p/'run.py').exists());sys.path.insert(0,str(root/'code/shared'))
@@ -16,7 +16,7 @@ from datetime import datetime,timezone
 import duckdb
 from step10_common import load,save,sha,stat,guards,q
 
-# Step6-only confirmed display alias; never mutate the accepted B6 consumer.
+# Display alias used by the regional summary consumer.
 C2_MAP_ALIASES={**ALIASES,
  'winston salem metropolitan area':'winston-salem metropolitan area'}
 COUNTS=['WFH_fully_office','WFH_partial_office','WFH_fully_remote','WFH_territory_remote','WFH_temporary_remote']
@@ -301,7 +301,7 @@ def task_geography(cfg):
  emit(c,cfg,'matched_entry_geography_state_metro_year.csv','SELECT * FROM geography_rates ORDER BY state_key,metro_key,entry_year',
  'current-position state x metro x entry year aggregated job-entry counts',
  'remote share = remote/main matched; raw/role-valid matching rates separate','no zero-filled ratios; zero denominator yields NA; raw/normalized/role-valid/matched/core counts kept separate')
- # Accepted display aliases plus the confirmed Step6 Winston-Salem alias; count first.
+ # Normalize display aliases after aggregating regional counts.
  whens=' '.join('WHEN '+q(a)+' THEN '+q(b) for a,b in C2_MAP_ALIASES.items())
  c.execute('''CREATE TABLE metro_sums AS SELECT CASE metro_key '''+whens+''' ELSE metro_key END key,
  sum(main_matched_entries) matched_entries,sum(remote_entries) remote_entries,sum(control_entries) control_entries,

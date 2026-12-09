@@ -14,7 +14,7 @@ suppressPackageStartupMessages({
 
 set.seed(42)
 
-# Step9 path/config adaptation and instrumentation; scientific caller definitions retained.
+# Configuration, paths, and run-state logging.
 cfg <- jsonlite::fromJSON(Sys.getenv("STEP9_CONFIG"))
 source(file.path(cfg$root,"code/shared/supplement_runtime.R"))
 Sys.setenv(STEP9_WEIGHTS=cfg$weights)

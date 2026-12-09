@@ -5,12 +5,12 @@ from matplotlib.ticker import FuncFormatter,PercentFormatter
 from access_plot import read_access_csv,plot_figure5a
 from table_io import one,require
 CHANNELS = {
-    "occ_wage_rank_change": ("Change in occupational wage rank","Destination K50 wage rank minus previous K50 wage rank using the same destination entry-year rank map.", "occupation_year_wage_rank.csv and code/5_3_modeling_mechanism.R"),
-    "promotion_at_entry": ("Upward seniority move","Indicator that destination seniority exceeds previous-job seniority.", "Step 2 main table and code/2_1_merge_datasets.py"),
-    "avail_remote_share": ("Remote/hybrid job-posting share","Classified COSMOS ads that are remote or hybrid divided by all work-arrangement-classified ads in destination country, metro, company NAICS-2, and entry year.", "Step 1A postings_monthly.parquet, Step 10 availability output and code/auxiliary_data_generation/5_1_calculate_available_jobs.R"),
-    "curr_parent_headcount_log": ("Employer size","Log(1 + destination employer ultimate-parent headcount).", "Step 2 main table and code/5_3_modeling_mechanism.R"),
-    "curr_pagerank_z": ("Employer centrality","Destination ultimate-parent PageRank standardized against the global Step 2 reference distribution.", "Step 2 main table and code/2_1_merge_datasets.py"),
-    "cross_metro_move": ("Cross-metro job change","Indicator for different previous and destination job metro labels.", "Step 2 main table and code/2_1_merge_datasets.py"),
+    "occ_wage_rank_change": ("Change in occupational wage rank","Destination K50 wage rank minus previous K50 wage rank using the same destination entry-year rank map.", "occupation_year_wage_rank.csv and code/07_gelbach/decomposition.R"),
+    "promotion_at_entry": ("Upward seniority move","Indicator that destination seniority exceeds previous-job seniority.", "Prepared main table and code/01_data_preparation/job_entries.py"),
+    "avail_remote_share": ("Remote/hybrid job-posting share","Classified COSMOS ads that are remote or hybrid divided by all work-arrangement-classified ads in destination country, metro, company NAICS-2, and entry year.", "postings_monthly.parquet and code/07_gelbach/remote_availability.R"),
+    "curr_parent_headcount_log": ("Employer size","Log(1 + destination employer ultimate-parent headcount).", "Prepared main table and code/07_gelbach/decomposition.R"),
+    "curr_pagerank_z": ("Employer centrality","Destination ultimate-parent PageRank standardized against the global reference distribution.", "Prepared main table and code/01_data_preparation/job_entries.py"),
+    "cross_metro_move": ("Cross-metro job change","Indicator for different previous and destination job metro labels.", "Prepared main table and code/01_data_preparation/job_entries.py"),
 }
 BINS = tuple(map(str,range(1,11)))
 

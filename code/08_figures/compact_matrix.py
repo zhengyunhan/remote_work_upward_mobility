@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Reflow the accepted Stage 3C Figure 3 as a compact facet matrix."""
+"""Plot overall and subgroup estimates in a compact coefficient matrix."""
 import argparse
 import csv
 import hashlib

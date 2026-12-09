@@ -1,5 +1,5 @@
 #!/usr/bin/env Rscript
-# Step8 B3 overall / explicitly approved C4 Engineer, frozen baseline ATT weights.
+# Overall and destination-Engineer posted-salary models using baseline ATT weights.
 suppressPackageStartupMessages({library(arrow);library(dplyr);library(tidyr);library(readr);library(fixest);library(jsonlite)})
 args <- commandArgs(trailingOnly=TRUE)
 if (length(args)!=2L || args[1]!="--config") stop("Use --config <posted-salary JSON>")

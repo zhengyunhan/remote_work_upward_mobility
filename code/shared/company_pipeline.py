@@ -1,4 +1,4 @@
-"""Shared immutable narrow inputs for Step 1B; no model/sample redefinition."""
+"""Shared position and employer inputs for centrality and size calculations."""
 
 # Portable sibling-module lookup; no external project checkout is needed.
 import sys as _sys

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Project the approved destination-entry restriction and trace December matches."""
+"""Apply the destination-entry period restriction and summarize December posting matches."""
 import sys
 _pkg=next(p for p in __import__("pathlib").Path(__file__).resolve().parents if (p/"run.py").exists())
 sys.path.insert(0,str(_pkg/"code/shared"))

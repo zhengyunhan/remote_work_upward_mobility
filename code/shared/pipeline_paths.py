@@ -1,4 +1,4 @@
-"""Paths for the 2610 rebuild; overrides are intended for isolated fixture checks."""
+"""Default input, output, and resource settings for the analysis workflow."""
 
 # Portable sibling-module lookup; no external project checkout is needed.
 import sys as _sys

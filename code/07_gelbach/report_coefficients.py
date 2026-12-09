@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Portable consumer of the paper scientific functions; no private workflow operations."""
+"""Format reduced and full Gelbach model coefficients with clustered inference."""
 
 import sys as _sys
 from pathlib import Path as _Path

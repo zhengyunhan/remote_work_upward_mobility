@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Isolated existing Step7 specifications. No raw-data producer is invoked."""
+"""Construct matching-window, treatment-threshold, and minimum-cell-size samples."""
 import sys as _sys
 from pathlib import Path as _Path
 _pkg=next(p for p in _Path(__file__).resolve().parents if (p/'run.py').is_file())
@@ -33,7 +33,7 @@ def c3_query(source,spec):
     if spec=='strict80_0':
         return f'''SELECT * REPLACE(CASE WHEN remote_share_single>=.8 THEN 1 ELSE 0 END AS eligible_sharp)
           FROM {source} WHERE remote_share_single>=.8 OR remote_share_single=0'''
-    if spec not in C3_SPECS:raise ValueError('Unapproved C3 specification')
+    if spec not in C3_SPECS:raise ValueError('Unsupported matching-sensitivity specification')
     minimum={'mincell5':5,'mincell10':10}[spec]
     return f'SELECT * FROM {source} WHERE posts_in_treat_month>={minimum}'
 
@@ -185,7 +185,7 @@ def window6_preflight(cfg):
     assert history['tables']['entries_outcomes']['sql_sha256']==m.digest(qs['entries_outcomes'])
     assert history['tables']['prestige_parent']['sql_sha256']==m.digest(qs['prestige_parent'])
     # Already-computed company metrics are reused; raw lookup complements use the
-    # exact Step2 snapshot only when a new ID actually requires them.
+    # same input snapshot only when additional IDs require lookup records.
     for key in ['postings_monthly','prestige_parent','size_parent','size_entity','user_glob','company_mapping_glob']:
         expected=history['model_sources'][key]
         current=sorted(glob.glob(mc[key]))

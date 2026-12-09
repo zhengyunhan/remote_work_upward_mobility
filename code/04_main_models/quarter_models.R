@@ -1,5 +1,5 @@
 #!/usr/bin/env Rscript
-# Figure 4A-E: quarter-specific remote-eligibility associations, US overall sample only.
+# Quarter-specific remote-eligibility associations in the U.S. sample.
 # Uses pre-computed US overall ATT-IPW weights; no industry or worker-subgroup regressions.
 # The coefficient for each quarter comes from eligible_sharp:entry_quarter (not monthly estimates).
 
@@ -16,7 +16,7 @@ suppressPackageStartupMessages({
 source(file.path(Sys.getenv("PROJECT_ROOT", "."), "code/shared/model_runtime.R"))
 
 # ------------------------- Paths -------------------------
-# Existing directory layout is retained for now; update paths when migrating the full pipeline.
+# Input and output paths are supplied through the analysis configuration.
 base_dir <- Sys.getenv("STEP4_RESULTS_BASE", "./outputs")
 prep_dir   <- file.path(base_dir, "PSM_result", "PSM_data")
 out_root   <- file.path(base_dir, "PSM_quarter_effects")

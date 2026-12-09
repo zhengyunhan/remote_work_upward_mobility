@@ -1,17 +1,7 @@
 #!/usr/bin/env python3
-"""CSV-only Figure5A consumer, visually matched to Manuscript-R0 page 18.
+"""Plot remote-eligible entry shares and saved Wilson intervals by wage decile.
 
-Usage on the project server:
-  .venv/bin/python code/plot_figure5a_access.py --output /path/figure5A_check.png
-
-Step12 can import read_access_csv() and plot_figure5a(ax, data) into an assembly.
-No Parquet/RAW reads, quantiles, proportions, confidence intervals, IPW or models
-are computed here. The input's saved Wilson limits are drawn as asymmetric CI.
-The original A producer was not located. Purple is recovered exactly from the
-PDF's embedded image; canvas/font/line geometry is a close visual reconstruction
-using the existing Figure5B notebook's Matplotlib conventions. No panel letter:
-the original manuscript adds A at the assembly layer, outside the A image.
-"""
+Use read_access_csv() and plot_figure5a() for multi-panel figure assembly."""
 import argparse
 import hashlib
 import json

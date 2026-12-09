@@ -1,5 +1,5 @@
 #!/usr/bin/env Rscript
-# Step10: original all-country/year count-based availability, bounded resources.
+# Annual country/metro/industry remote-posting shares from classified counts.
 suppressPackageStartupMessages({library(DBI);library(duckdb);library(jsonlite)})
 cfg<-fromJSON(Sys.getenv('STEP10_CONFIG',unset='config/gelbach.json'))
 report<-function(name,...) {
@@ -11,7 +11,7 @@ dbExecute(con,'SET threads=6');dbExecute(con,"SET memory_limit='32GB'")
 dbExecute(con,"SET max_temp_directory_size='200GB'")
 dbExecute(con,paste0("SET temp_directory='",cfg$temp_dir,"'"))
 report('availability_mapping_narrow_lookup')
-# Same frozen supplier mapping version as Steps1-4. Project only the two required
+# Use the corresponding supplier mapping. Project only the two required
 # fields; identical ID/industry pairs are one lookup key, never a posting weight.
 dbExecute(con,sprintf("CREATE TEMP TABLE company_mapping AS SELECT DISTINCT CAST(rcid AS BIGINT) rcid,CAST(naics_code AS VARCHAR) naics_code FROM read_parquet('%s',union_by_name=true) WHERE rcid IS NOT NULL",cfg$mapping_glob))
 conflict<-dbGetQuery(con,'SELECT rcid,count(*) n FROM company_mapping GROUP BY rcid HAVING count(*)>1 LIMIT 20')

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Original global annual distinct-user headcount, streamed by year from Step 1B cache."""
+"""Global annual distinct-user headcount, streamed by year from the position cache."""
 
 # Portable sibling-module lookup; no external project checkout is needed.
 import sys as _sys
@@ -93,7 +93,7 @@ def main(argv=None):
         stage('publishing validated parent/entity size; no pandas expansion')
         publish(con, products, Path(cfg['company_review_dir'])/'company_size_build_manifest.json', summary)
         con.execute('CHECKPOINT')
-        stage('Step 1B size products complete', **summary)
+        stage('Employer-size tables complete', **summary)
         return summary
     finally:
         con.close()

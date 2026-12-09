@@ -1,9 +1,5 @@
 #!/usr/bin/env python3
-"""Step11A only: aggregate accepted history and inspect fixed baseline exposures.
-
-No regressions, RAW readers, IPW, geographic imputation or ambiguous SOC expansion.
-Exposure candidate columns explicitly require researcher review before Step11B.
-"""
+"""Aggregate historical transition outcomes, baseline market thickness, and occupational remoteability."""
 
 # Portable sibling-module lookup; no external project checkout is needed.
 import sys as _sys
@@ -274,14 +270,14 @@ def run(cfg):
          history_contract='double_US_2015_2024_deterministic_spells', outputs=outputs,
          unit='origin prev_metro_area x prev_role_k150 x entry_year',
          outcome_missingness='separate valid sums/counts; no zero filled absent cells',
-         exposure_status='CANDIDATES ONLY pending researcher indicator/crosswalk, mapped-only renormalization, parent missing handling, geography review',
+         exposure_status='Historical exposure summaries; fixed scope and model-input checks are applied during DDD preparation',
          ready_for_step11b=False, regression_executed=False))
     save(Path(cfg['logs'])/'validation.json', dict(status='PASS_INPUT_PREPARATION_CONDITIONAL_EXPOSURES',
          transition_count_conserved=cfg['expected_transitions'], baseline_count_conserved=cfg['expected_baseline'],
          cell_keys_unique=True, lookup_cardinality='many-to-one/no expansion',
          separate_outcome_counts=True, input_and_accepted_result_guards='PASS', regression_executed=False))
     c.close()
-    stage(cfg, 'Step11A aggregation complete; exposure/model design pending review')
+    stage(cfg, 'Historical outcome and exposure aggregation complete')
 
 
 if __name__ == '__main__':

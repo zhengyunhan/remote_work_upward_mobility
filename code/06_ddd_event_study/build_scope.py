@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Rebuild the fixed DDD scope from licensed-data diagnostics; never reads RAW or estimates a model."""
+"""Construct the fixed DDD geographic and occupational scope from historical summaries."""
 import argparse,csv,hashlib,json,math,re
 from pathlib import Path
 
@@ -45,7 +45,7 @@ def main():
   if not f.is_file():p.error(f'Missing diagnostic: {f}; run ddd-cells with the licensed historical inputs first')
  scope,counts=scope_from_diagnostics(inventory,coverage,model['geography_count'],model['main_occupations'],8)
  digest=hashlib.sha256(canonical(scope)).hexdigest()
- if digest!=model['scope_sha256']:p.error('Rebuilt scope does not match the frozen publication fingerprint; no scope was published or substituted')
+ if digest!=model['scope_sha256']:p.error('Rebuilt DDD scope does not match scope_sha256 in the configuration')
  out=Path(a.output) if a.output else root/model['scope_file']
  if out.exists():
   prior=json.loads(out.read_text())

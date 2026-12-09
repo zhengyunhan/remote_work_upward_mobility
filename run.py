@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Portable entry points. Nothing is submitted, published or uploaded by this program."""
+"""Command-line interface for data preparation, analysis, and figures."""
 import argparse,os,subprocess,sys
 from pathlib import Path
 ROOT=Path(__file__).resolve().parent

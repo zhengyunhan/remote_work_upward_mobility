@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Export figures from approved aggregate plot tables only; no model/data producer imports."""
+"""Export figures from numerical summary tables."""
 import argparse,json,csv
 from pathlib import Path
 import matplotlib

@@ -45,7 +45,7 @@ prep_dir <- file.path(psm_dir, "PSM_data")
 out_root <- file.path(base_dir, "PSM_effects")
 dir.create(out_root, showWarnings = FALSE, recursive = TRUE)
 
-# Main modeling data from the 2610 rebuild
+# Main job-entry analysis input
 parquet_in <- cfg$main
 
 # metro × NAICS2 availability table
@@ -211,7 +211,7 @@ readr::write_csv(occ_year_wage,file.path(cfg$out,"occupation_year_wage_rank.csv"
 rm(dd_rank_base);gc()
 
 # =========================
-# Step 4: Gelbach decomposition (US overall) with NEW mechanism:
+# Step 4: Gelbach decomposition (U.S. overall):
 # ΔOccWageRank = rank(entry_role, year) - rank(prev_role, same year)
 # =========================
 cat("[Step 4] Running Gelbach decomposition (US overall) ...\n")

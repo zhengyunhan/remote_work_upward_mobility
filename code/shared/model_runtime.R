@@ -1,4 +1,4 @@
-# Shared Step 4 instrumentation. Scientific formulas and filters stay in callers.
+# Shared logging and diagnostics for outcome models.
 suppressPackageStartupMessages({library(jsonlite); library(dplyr); library(readr); library(fixest)})
 setFixest_nthreads(6)
 .step4 <- new.env(parent = emptyenv())

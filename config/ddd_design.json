@@ -5,7 +5,7 @@
   "thin": "-log1p(n_distinct_positive_native_parent_employers_2015_2019)",
   "parent_fallback": false,
   "remoteability": "DN_rule_SOC2010_to_2019_conservative_mapped_only_US_2015_2019_position_frequency",
-  "remoteability_scope": "all_US_baseline_starts_including_nonmetro_unmodified_Step11A",
+  "remoteability_scope": "US baseline job starts, 2015–2019, including nonmetropolitan areas",
   "outcomes": [
     "log_wage_growth",
     "promotion_at_entry"

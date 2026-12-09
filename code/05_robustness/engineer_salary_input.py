@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""C4: restrict accepted B3 inputs by current Engineer label; never match salary."""
+"""Select destination Engineer records from the posted-salary model input."""
 
 # Portable sibling-module lookup; no external project checkout is needed.
 import sys as _sys
@@ -25,7 +25,7 @@ def prepare(cfg,stage):
     else:
         source=json.loads(Path(cfg['source_B3_config']).read_text());assert source['scope']=='overall'
         for key in ['main','weights','sidecar']:
-            assert Path(cfg[key]).samefile(source[key]),('C4 must reuse accepted B3 source',key)
+            assert Path(cfg[key]).samefile(source[key]),('Engineer model requires the overall posted-salary input',key)
         assert Path(cfg['source_b3_input']).samefile(source['model_input'])
         assert Path(cfg['weights']).samefile(Path(cfg['root'])/'work/derived/weights_US.parquet')
     out=Path(cfg['model_input']);assert not out.exists();out.parent.mkdir(parents=True,exist_ok=True)
@@ -72,7 +72,7 @@ def prepare(cfg,stage):
     for x in coverage:x['coverage']=x['salary_valid_n']/x['denominator_n']
     distances=rows(c,'''SELECT CASE WHEN in_baseline_IPW THEN 'Engineer_baseline_IPW' ELSE 'Engineer_outside_baseline_IPW' END population,
       eligible_sharp,salary_month_lag,count(*) n FROM engineer_salary GROUP BY 1,2,3 ORDER BY 1,2,3''')
-    stage('export unchanged accepted B3 rows restricted to current Engineer',rows=model_counts['n'])
+    stage('select destination Engineer rows from the overall posted-salary input',rows=model_counts['n'])
     c.execute('COPY selected TO '+q(out)+" (FORMAT PARQUET,COMPRESSION 'snappy')")
     assert pq.ParquetFile(out).metadata.num_rows==model_counts['n']
     c.read_parquet(str(out)).create_view('published')

@@ -62,8 +62,8 @@ def main(argv=None):
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--config')
     parser.add_argument('--stage-file',type=Path)
-    parser.add_argument('--resume-after-modes',type=Path,help='Approved provenance JSON for an unchanged completed raw/mode cache')
-    parser.add_argument('--rebuild-monthlies',action='store_true',help='Approved replacement of unvalidated company-split monthly cache tables; requires resume provenance')
+    parser.add_argument('--resume-after-modes',type=Path,help='Provenance JSON for reusing a completed raw-data and geographic-mode cache')
+    parser.add_argument('--rebuild-monthlies',action='store_true',help='Rebuild company-split monthly cache tables using resume provenance')
     args=parser.parse_args(argv)
     if args.rebuild_monthlies and not args.resume_after_modes:
         parser.error('--rebuild-monthlies requires --resume-after-modes')
@@ -133,7 +133,7 @@ def main(argv=None):
                 if {'trend','r28','label_counts'}.intersection(tables):
                     raise ValueError('Refuse to replace monthly tables with existing dependent products')
             elif monthly_names.intersection(tables):
-                raise ValueError('Monthly tables exist; explicit approved rebuild is required')
+                raise ValueError('Monthly tables exist; --rebuild-monthlies and resume provenance are required')
             if tables['raw']!=provenance['raw_rows']:
                 raise ValueError('Cached raw row metadata does not match the original run')
             if con.execute("SELECT * FROM roles EXCEPT SELECT * FROM read_parquet("+q(cfg['role_lookup'])+")").fetchone() or con.execute("SELECT * FROM read_parquet("+q(cfg['role_lookup'])+") EXCEPT SELECT * FROM roles").fetchone():
@@ -324,7 +324,7 @@ def main(argv=None):
             os.link(partial,path)  # Atomic, fails if a target appeared meanwhile.
             partial.unlink()      # Only our newly created temporary output.
         con.execute("CHECKPOINT")
-        stage('Step 1A monthly products complete',9,processed_rows=n_raw)
+        stage('Monthly posting tables complete',9,processed_rows=n_raw)
         print(json.dumps(summary,indent=2),flush=True)
     finally:
         con.close()

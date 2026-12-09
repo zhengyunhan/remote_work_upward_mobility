@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Bounded Step9 projections and exact nearest-control matching without Cartesian joins."""
+"""Prepare within-individual inputs and nearest-control pairs without Cartesian joins."""
 
 # Portable sibling-module lookup; no external project checkout is needed.
 import sys as _sys
