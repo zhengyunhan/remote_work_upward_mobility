@@ -29,28 +29,13 @@ The recorded analysis environment uses Python 3.12.3 and R 4.5.3, including fixe
 
 ## Usage
 
-Run commands from the repository root. The following example uses synthetic data:
+Configure input and output paths in the relevant files under `config/`. Run commands from the repository root, using a fresh output directory for each run.
 
-```sh
-python run.py synthetic --out work/synthetic --rows 12000
-python run.py smoke-data
-python run.py smoke-models work/synthetic/main_missing.parquet
-```
-
-For licensed-data analyses, configure input and output paths under `config/`:
-
-```sh
-python run.py att --config config/main.json --check-inputs
-python run.py main --config config/main.json --dry-run
-python run.py att --config config/main.json
-python run.py main --config config/main.json
-```
-
-`--check-inputs` checks required files and fields; `--dry-run` displays the command without executing it. Use a fresh output directory for each run. See [REPRODUCIBILITY.md](REPRODUCIBILITY.md) for the full execution order and supplementary commands.
+See [REPRODUCIBILITY.md](REPRODUCIBILITY.md) for the execution order and commands, and [DATA_DICTIONARY.md](DATA_DICTIONARY.md) for required inputs, variables, and formats.
 
 ## Reproducibility
 
-Static checks and synthetic tests have been run in the recorded analysis environment. An independent full-data reproduction has not been performed. Empirical reproduction requires licensed inputs and server-scale resources; synthetic examples illustrate the workflow rather than reproduce the paper's estimates.
+Static checks and synthetic tests have been run in the recorded analysis environment. An independent full-data reproduction has not been performed. Empirical reproduction requires licensed inputs and server-scale resources.
 
 See [DDD_REPRODUCTION.md](DDD_REPRODUCTION.md) for historical-sample construction and [FIGURES.md](FIGURES.md) for figure inputs and external artwork requirements.
 
