@@ -103,6 +103,8 @@ def inputs(c,cfg,action):
 def main():
     p=argparse.ArgumentParser();p.add_argument('--config',required=True);p.add_argument('--action',choices=['pairs_all','pairs_same','pair_inputs','ipw_input'],required=True);a=p.parse_args()
     cfg=json.loads(Path(a.config).read_text());run=Path(cfg['run_dir']);sf=run/'prepare_stage.json'
+    run.mkdir(parents=True, exist_ok=True)
+    Path(cfg['pair_cache']).parent.mkdir(parents=True, exist_ok=True)
     dump(sf,dict(stage=a.action,stage_updated_at=datetime.now(timezone.utc).isoformat()))
     c=connect(cfg)
     if a.action.startswith('pairs_'):pairs(c,cfg,a.action=='pairs_same')

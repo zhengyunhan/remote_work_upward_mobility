@@ -51,11 +51,11 @@ parquet_in <- cfg$main
 # metro × NAICS2 availability table
 avail_parquet <- cfg$availability
 
-# Output folder (NEW, so we do NOT overwrite your original decomposition outputs)
+# Directory for decomposition results
 out_dir <- cfg$gelbach_out
 dir.create(out_dir, recursive = TRUE, showWarnings = FALSE)
 
-# Output filenames (NEW)
+# Decomposition tables
 out_gelbach_raw  <- file.path(out_dir, "gelbach_decomp_US_occWageRankChange.csv")
 out_gelbach_mech <- file.path(out_dir, "gelbach_mechanism_table_US_occWageRankChange.csv")
 
@@ -70,7 +70,7 @@ need_vars <- c(
   "prev_wage","prev_pagerank_z","prev_parent_headcount",
   "curr_parent_headcount","curr_pagerank_z",
   "prev_naics2","prev_metro_area","entry_year","country","job_category",
-  "entry_wage", 'role_k50',              # ✅ 加这个
+  "entry_wage", 'role_k50',
   "log_wage_growth","time_to_hire_days","promotion_at_entry",
   "cross_metro_move"
 )
@@ -177,7 +177,8 @@ has_variation <- function(x) {
 
 # =========================
 # Build occupation-year wage rank map (within entry_year_int)
-# Use entry_wage proxy: entry_wage = prev_wage * exp(log_wage_growth)
+# Use entry_wage from the job-entry table. Rank both K50 occupations
+# using the same destination-year distribution of mean entry wages.
 # =========================
 cat("[Step 3] Constructing occupation-year wage ranks ...\n")
 
@@ -243,7 +244,7 @@ dd_g <- dd_g %>%
     occ_wage_rank_change = rank_entry_role - rank_prev_role
   )
 
-# mechanisms (NEW: add occ_wage_rank_change)
+# Six channels measured on a common estimation sample
 MECH <- c(
   "promotion_at_entry",
   "cross_metro_move",
@@ -385,7 +386,7 @@ gelbach_df_raw <- bind_rows(gelbach_list) %>%
     share_of_total = ifelse(tau0 == 0, NA_real_, delta_k / tau0)
   )
 
-# Save raw (NEW filename)
+# Save the unrounded decomposition estimates.
 readr::write_csv(gelbach_df_raw, out_gelbach_raw)
 cat("  [Saved] raw Gelbach -> ", out_gelbach_raw, "\n")
 
@@ -409,7 +410,7 @@ gelbach_mech <- gelbach_df_raw %>%
     delta_k, share_of_total
   )
 
-# Save mechanism table (NEW filename)
+# Save the labeled channel contributions.
 readr::write_csv(gelbach_mech, out_gelbach_mech)
 cat("  [Saved] mechanism table -> ", out_gelbach_mech, "\n")
 

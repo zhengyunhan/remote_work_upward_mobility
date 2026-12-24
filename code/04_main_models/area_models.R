@@ -2,9 +2,8 @@
 # Regional heterogeneity using overall ATT weights.
 # Four outcomes use previous-area tech-employment-share quartiles.
 # Cross-metro job change uses previous-area median-rent quartiles.
-# No industry terciles, employment-size quartiles, or unused outcome x quartile combinations.
-# IMPORTANT: MSA quartile construction preserves the original script's method:
-# mean of each MSA's auxiliary variable across job-entry records, then ntile(..., 4).
+# Average each measure across job-entry records in each previous MSA,
+# then assign MSAs to quartiles using ntile(..., 4).
 
 suppressPackageStartupMessages({
   library(arrow)
@@ -20,7 +19,6 @@ suppressPackageStartupMessages({
 source(file.path(Sys.getenv("PROJECT_ROOT", "."), "code/shared/model_runtime.R"))
 
 # ------------------------- Paths -------------------------
-# Retain the original output layout until you unify paths across the full pipeline.
 # Main input is the prepared U.S. job-entry table.
 base_dir <- Sys.getenv("STEP4_RESULTS_BASE", "./outputs")
 prep_dir   <- file.path(base_dir, "PSM_result", "PSM_data")
@@ -76,10 +74,9 @@ stopifnot(nrow(df0)==expected_n,!anyDuplicated(df0$row_id))
 DBI::dbDisconnect(con, shutdown = TRUE)
 cat("[Step 1] US modeling rows after auxiliary joins:", nrow(df0), "\n")
 
-# ------------------------- Rebuild the existing MSA quartiles -------------------------
-# This intentionally uses the ORIGINAL record-level MSA mean calculation.
-# Computing the means directly from unique MSA/year records could change the
-# rent quartile assignments and must be treated as a separate methodological change.
+# MSA quartiles
+# Each job entry contributes one observation to its MSA mean. Years with
+# more entries therefore receive more weight in this calculation.
 cat("[Step 2] Computing original-method MSA quartile assignments ...\n")
 msa_quartiles <- df0 %>%
   group_by(prev_metro_area) %>%

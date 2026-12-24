@@ -13,6 +13,8 @@ ipw_code_dir <- if (length(ipw_source_files)) dirname(normalizePath(tail(ipw_sou
 }
 source(file.path(ipw_code_dir, "ipw_block_glm.R"))
 
+# Completeness screen. Both industry codes must be observed at this stage.
+# Only previous industry enters the propensity score formula below.
 covars <- c(
   "f_prob","ethnicity_predicted","prev_role_k50","prev_seniority",
   "prev_wage","prev_pagerank_z","prev_parent_headcount","prev_naics2",
@@ -34,7 +36,7 @@ ipw_input_columns <- unique(c(req_vars, covars))
 
 prepare_ipw_sample <- function(df) {
 df_use <- df %>%
-  # 保留原数据自带的 row_id + 未来要用的因变量
+  # Keep the original row key and outcome columns for downstream models.
   select(
     row_id,
     log_wage_growth,
@@ -66,7 +68,7 @@ d0 <- df_use %>%
   ) %>%
   mutate(
     # ---------------------------------------------------------
-    # 关键修改：显式创建 log(1+x) 版本（保留原始变量，避免混淆）
+    # Retain the raw measures and compute log(1 + x) covariates.
     # ---------------------------------------------------------
     log_prev_wage             = log(prev_wage + 1),
     log_prev_parent_headcount = log(prev_parent_headcount + 1),
@@ -115,7 +117,7 @@ pretty_var <- function(x) {
   x <- gsub("_", " ", x); x
 }
 
-# ------------------ 工具函数：保存 balance 与 love plot ------------------
+# Export balance statistics and the covariate balance plot.
 save_balance_and_love <- function(wobj, dd, scope_label, out_dir, pretty_var_fun) {
   # Balance table
 # Balance in covariate blocks avoids a full n-by-all-levels matrix.
@@ -148,7 +150,7 @@ save_balance_and_love <- function(wobj, dd, scope_label, out_dir, pretty_var_fun
   max_abs_smd_adj <- max(bal_df$Diff.Adj, na.rm = TRUE)
   all_balanced    <- max_abs_smd_adj <= 0.1
 
-  # Save balance CSV（含 summary 行）
+  # Include the summary row in the balance table.
   summary_row <- tibble(
     covariate       = ".summary",
     Diff.Un         = NA_real_, Diff.Adj = NA_real_,

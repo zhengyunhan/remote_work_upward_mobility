@@ -110,9 +110,8 @@ def descriptives(cfg):
   no_missing_retention_filled_zero=True,row_normalization_before_MIN_SHARE=True,
   map_MIN_SHARE=.01,map_MIN_POSTS=10,posting_map_keys=len(geo),posting_map_posts=raw_total,
   posting_mode_scope='Original all-source monthly-cell-count modal country; year restriction applies to map ad-count sums only',
-  PhaseC_R27_difference_map_not_run=True,main_read='one necessary narrow projected cache; no RAW',
-  monthly_read='one narrow aggregation of validated month table; no RAW',original_sources=[
-   '3_1_descriptive_graph.ipynb','3_3_descriptive_dependent.ipynb','3_4_descriptive_move.ipynb','SI_role_summary_table.ipynb']))
+  difference_map='outside_this_descriptive_step',main_read='projected job-entry table',
+  monthly_read='aggregation of validated monthly posting counts'))
  c.close();guards(cfg);stage(cfg,'original_descriptive_sources_complete',main_rows=n,OD_keys=len(od),posting_map_keys=len(geo))
 if __name__=='__main__':
  import argparse

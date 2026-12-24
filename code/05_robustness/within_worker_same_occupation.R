@@ -36,12 +36,11 @@ dir.create(out_root, showWarnings = FALSE, recursive = TRUE)
 overall_summary_csv <- file.path(out_root, "overall_pairFE_entryYearFE_summary.csv")
 sample_note_txt     <- file.path(out_root, "matched_pairs_sample_sizes.txt")
 
-# Optional: keep / skip heterogeneity runs
-RUN_HETEROGENEITY <- FALSE  # set FALSE if you only want overall
+# Report the pooled within-worker estimates.
+RUN_HETEROGENEITY <- FALSE
 
 # =========================
-# 1) Read base data
-#    NOTE: EXCLUDE time_to_hire_days and distance_km completely
+# 1) Read job-entry variables for matched within-worker pairs.
 # =========================
 cat("[Step 1] Reading base parquet ...\n")
 df0 <- arrow::read_parquet(parquet_in, col_select = c(
@@ -54,7 +53,6 @@ df0 <- arrow::read_parquet(parquet_in, col_select = c(
   "prev_wage",
   "prev_seniority",
   "job_category",
-  # outcomes kept (NO time_to_hire_days, NO distance_km)
   "log_wage_growth",
   "promotion_at_entry",
   "cross_metro_move",
@@ -72,7 +70,6 @@ need_vars <- c(
   "prev_wage",
   "prev_seniority",
   "job_category",
-  # outcomes kept (NO time_to_hire_days, NO distance_km)
   "log_wage_growth",
   "promotion_at_entry",
   "cross_metro_move",
@@ -327,7 +324,7 @@ run_pair_FE_model <- function(dd, outcome,
 }
 
 # =========================
-# Outcomes (EXCLUDE time_to_hire_days, distance_km)
+# Estimate the same five outcomes as in the main models.
 # =========================
 outcomes <- tribble(
   ~outcome,               ~log_headcount, ~label,
@@ -341,7 +338,7 @@ outcomes <- tribble(
 TIME_CTRL_VARS <- c("entry_year_f")
 
 # =========================
-# Sample-size note for SI paragraph placeholders (COMPLETE PAIRS BASE)
+# Count complete pairs before outcome-specific missingness restrictions.
 # =========================
 n_pairs_total <- dplyr::n_distinct(df_long$pair_id)
 n_obs_total   <- nrow(df_long)

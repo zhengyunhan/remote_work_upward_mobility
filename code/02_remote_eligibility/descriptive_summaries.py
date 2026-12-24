@@ -191,7 +191,7 @@ def task_exposure(cfg):
  'fixed selected month; no rematching or minimum-size analysis sample filtering; n>=5 is descriptive subset only')
  save(Path(cfg['out'])/'exposure_validation.json',dict(status='PASS',n_matched=sum(x['frequency'] for x in hist),
   total_posts_original_five_class_denominator=True,cell_key_or_month_not_changed=True,
-  unique_cells_not_claimed=True,PhaseC_minimum_size_models_not_run=True))
+  unique_cells_not_claimed=True,minimum_size_models='outside_this_descriptive_step'))
  c.close();guards(cfg)
 
 def task_profile(cfg):

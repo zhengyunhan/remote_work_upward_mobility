@@ -87,7 +87,8 @@ ddd_model <- function(cfg,d,outcome,kind) {
     vcov_min_eigenvalue=min(ev),vcov_max_eigenvalue=max(ev),warnings=warnings,messages=messages,
     formula=paste(deparse(ddd_formula(kind)),collapse=" "),cluster="native_origin_metro + previous_k150",
     iterations=fit$iterations,fixest_version=as.character(packageVersion("fixest")),
-    inference_N="cell_years, not expanded transition counts",status="validation_pending")
+    inference_N="cell_years, not expanded transition counts",status="model_fitted",
+    independent_validation="pending")
   ddd_json(meta,file.path(p,"audit.json"))
   if(length(warnings)||any(grepl("positive|singular|collinear|converg|not.*finite",messages,ignore.case=TRUE)))
     stop(paste("Model warning/inference anomaly; pause for review",id))
@@ -125,7 +126,8 @@ ddd_model <- function(cfg,d,outcome,kind) {
     tab<-rbind(tab,refs);tab<-tab[order(tab$term_family,tab$entry_year),]
     ddd_csv(tab,file.path(p,"event_years.csv"))
   }
-  meta$status<-"completed_pending_independent_validation";ddd_json(meta,file.path(p,"audit.json"))
+  meta$status<-"estimation_completed"
+  ddd_json(meta,file.path(p,"audit.json"))
   rm(fit);gc();tab
 }
 ddd_models <- function(cfg) {
@@ -149,8 +151,8 @@ ddd_models <- function(cfg) {
   ddd_csv(do.call(rbind,result),file.path(cfg$out,"ddd_results.csv"))
   ddd_csv(do.call(rbind,es),file.path(cfg$out,"event_study_years.csv"))
   ddd_csv(do.call(rbind,joint),file.path(cfg$out,"pretrend_joint_tests.csv"))
-  ddd_json(list(status="six_models_completed_pending_validation",completed_models=6,
-    Step12_started=FALSE),file.path(cfg$out,"model_completion.json"))
+  ddd_json(list(status="estimation_completed",completed_models=length(result)+length(es),
+    independent_validation="pending"),file.path(cfg$out,"model_completion.json"))
   ddd_stage(cfg,"DDD and event-study models completed")
 }
 ddd_plot <- function(cfg) {

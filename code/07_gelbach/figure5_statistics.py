@@ -16,7 +16,11 @@ import numpy as np,pandas as pd
 from step10_common import *
 
 def figure5b(cfg):
- guards(cfg);out=Path(cfg['out']);c=connect(cfg);stage(cfg,'figure5b_narrow_read')
+ guards(cfg)
+ out=Path(cfg['out'])
+ out.mkdir(parents=True,exist_ok=True)
+ c=connect(cfg)
+ stage(cfg,'figure5b_narrow_read')
  # Original WHERE clauses. No IPW join/weighting, additional wage/PS restrictions,
  # or occupation filters. Country is only a predicate, not a repeated string column.
  sql=f"""SELECT eligible_sharp,prev_wage,log_wage_growth FROM read_parquet({q(cfg['main'])})

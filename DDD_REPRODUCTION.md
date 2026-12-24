@@ -51,3 +51,13 @@ The history stage can be skipped when its matching exports are already available
 The 107 native metropolitan-area labels are supplier-defined and are not 107 independent official MSAs. The scope checksum identifies the design for the specified data snapshot. Data from another snapshot may produce a different scope and will not satisfy that check.
 
 Synthetic design tests and scope-construction checks are available; an independent full-data reproduction has not been performed. See [REPRODUCIBILITY.md](REPRODUCIBILITY.md) for the wider analysis workflow.
+
+## Reading the stage outputs
+
+The historical tables contain candidate exposures and report the pending
+crosswalk and missingness review in `mapping_review_status`. The historical
+stage does not estimate a model. The preparation stage enforces geographic
+scope, exposure consistency and the low-coverage rule. The model stage
+records completed fits and independent validation separately. Estimation
+alone cannot establish independent validation. The optional R check plot
+requires a separately verified `final_validation.json` with a passing status.

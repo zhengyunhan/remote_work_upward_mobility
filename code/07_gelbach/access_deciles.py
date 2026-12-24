@@ -20,7 +20,7 @@ import pandas as pd
 from step10_common import connect, guards, load, now, save, sha, stage
 
 def summarize(df):
-    """Exact approved qcut and unweighted Bernoulli counts, retaining ties."""
+    """Group equal previous wages together and compute unweighted eligibility shares."""
     assert len(df) and df.eligible_sharp.isin([0, 1]).all()
     assert np.isfinite(df.prev_wage.to_numpy()).all(), 'Nonfinite previous wage: stop, do not silently change sample'
     codes, edges = pd.qcut(df.prev_wage, q=10, labels=False,
@@ -50,6 +50,14 @@ def summarize(df):
 def produce(cfg):
     guards(cfg)
     out = Path(cfg['out'])
+    # Panel B supplies a sample-size cross-check, never the cutpoints for A.
+    check_path = Path(cfg['base_out']) / 'figure5B_validation.json'
+    if not check_path.is_file():
+        raise FileNotFoundError(f'Run wage-deciles first. Missing {check_path}')
+    b = load(check_path)
+    if b.get('status') != 'PASS' or 'N' not in b or 'cutpoints' not in b:
+        raise ValueError(f'Panel B checks are incomplete in {check_path}')
+    out.mkdir(parents=True, exist_ok=True)
     c = connect(cfg)
     stage(cfg, 'figure5a_narrow_read')
     # Valid prior wage follows the original nonmissing rule, with a fatal finite
@@ -83,9 +91,8 @@ def produce(cfg):
     np.testing.assert_allclose(sm.access, chk.numerator / chk.denominator, atol=0, rtol=0)
     assert ((sm.ci_low_wilson95 <= sm.access) & (sm.access <= sm.ci_high_wilson95)).all()
     assert sm.ci_low_wilson95.between(0, 1).all() and sm.ci_high_wilson95.between(0, 1).all()
-    # Do not replace B's independently established sample or cutpoints.
-    b = load(Path(cfg['base_out']) / 'figure5B_validation.json')
-    assert n-int(missing) == b['N'], 'Unexpected difference from saved B sample; report before publishing'
+    if n - int(missing) != b['N']:
+        raise ValueError('Panel A entries with observed wage growth must equal the Panel B count')
     sm.to_csv(out / 'figure5A_access_by_decile.csv', index=False)
     cut.merge(sm[['wage_decile', 'denominator', 'numerator']], validate='1:1').to_csv(
         out / 'figure5A_decile_cutpoints.csv', index=False)
@@ -96,18 +103,21 @@ def produce(cfg):
          boundary='right-closed; lowest value included; ties retained together',
          cutpoints=list(map(float, edges)), independent_boundary_mismatches=int(mismatches),
          independent_group_count_checks='exact match', original_reproduction_claimed=False,
-         original_producer_found=False, researcher_approved_denominator='option1_matched_entries',
+         original_producer_found=False,
+         denominator_definition='Matched US entries in 2020-2024 with finite previous wage and eligibility coded 0 or 1',
+         numerator_definition='Denominator entries with eligible_sharp equal to 1',
          se='sqrt(p*(1-p)/n)', ci='Wilson score 95%, z=NormalDist().inv_cdf(.975)',
          inference_limit='Descriptive binomial intervals assume independent entries; repeated workers/clustering not accounted for. Not causal or regression inference.',
-         figure5B_N=b['N'], figure5B_unchanged=True, figure5B_cutpoints=b['cutpoints'],
+         figure5B_N=b['N'], figure5B_sample_count_matches=True, figure5B_cutpoints=b['cutpoints'],
          pandas=pd.__version__, numpy=np.__version__))
-    save(out / 'figure5A_status.json', dict(state='computed_validated_pending_review',
-         researcher_approved_option=1, original_reproduction_claimed=False,
-         awaiting_review=True, N=int(n)))
+    save(out / 'figure5A_status.json', dict(
+         state='computed', N=int(n), internal_checks='passed',
+         reference_comparison='not_performed_by_this_script',
+         original_reproduction_claimed=False))
     (out / 'figure5AB_caption_notes.md').write_text(
-        'Figure 5A uses unweighted remote-eligible entries / all matched eligible entries '
-        'within previous-wage deciles, for current US jobs starting in 2020–2024 with '
-        'nonmissing finite previous wage and eligible_sharp in {0,1}. Wage-growth '
+        'Panel A reports the unweighted share of remote-eligible entries among '
+        'matched US job entries in 2020–2024 with a finite previous wage and '
+        'eligible_sharp in {0,1}, within previous-wage deciles. Wage-growth '
         'observability and baseline IPW covariate completeness are not required. '
         'A uses its own pandas qcut(q=10, duplicates="drop") cutpoints. B '
         'additionally requires observed wage growth and uses its own '

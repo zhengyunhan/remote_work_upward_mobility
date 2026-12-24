@@ -16,7 +16,7 @@
   "memory_limit": "32GB",
   "max_temp": "200GB",
   "expected_ipw_n": 32248653,
-  "base_out": "outputs/wage_deciles",
+  "base_out": "outputs/gelbach",
   "original_reproduction_claimed": false,
   "guard_stat": {},
   "guard_hash": {},

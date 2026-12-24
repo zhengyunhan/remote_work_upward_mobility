@@ -40,8 +40,6 @@ GROUPS = [
 ]
 SENIORITY = [f"seniority_{x}" for x in ["1 Entry", "2 Junior", "3 Associate", "4 Manager",
                                         "5 Director", "6 Executive", "7 SrExecutive"]]
-NOTE_ZH = "样本地域口径不同，不属于同一美国总体的直接复现比较"
-NOTE_EN = "Different geographic sample / weight scope; not a direct replication within the same US population."
 FOOT = "Formal 95% CIs; * p < 0.05, ** p < 0.01, *** p < 0.001; no marks at p >= 0.05."
 NUMERIC = ["coef_eligible", "se_eligible", "ci_low_95", "ci_high_95", "p_value"]
 
@@ -131,11 +129,11 @@ def forest(rows, seniority=False, wage_only=False):
                 pos = ax.get_position()
                 fig.text(.015, (pos.y0+pos.y1)/2, group, fontsize=10, fontweight="bold",
                          va="center", bbox=dict(facecolor="#e7e7e7", edgecolor="none", pad=7))
-    title = "Seven-level previous-seniority review" if seniority else "Figure 3 | Career outcomes and worker subgroups"
+    title = "Career outcomes by previous seniority" if seniority else "Figure 3 | Career outcomes and worker subgroups"
     if wage_only:
-        title = "Figure 3 | Wage panel review"
+        title = "Figure 3 | Log wage growth at entry"
     fig.suptitle(title, y=.98, fontsize=16, fontweight="bold")
-    fig.text(.5,.925,"New data: current job in the United States, 2020-2024 | overall ATT-IPW",ha="center",fontsize=10)
+    fig.text(.5,.925,"U.S. job entries, 2020–2024 | overall ATT-IPW",ha="center",fontsize=10)
     fig.text(.02,.037,FOOT,fontsize=9)
     fig.text(.02,.015,"Native coefficient units; no percent or odds-ratio conversion. " +
              ("Seniority 7 promotion is N/A, not a zero effect." if seniority else "All subgroup models reuse overall weights."),fontsize=9)

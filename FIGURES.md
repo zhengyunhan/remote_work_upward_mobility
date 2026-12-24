@@ -20,7 +20,11 @@ python run.py figures --figure 3 --input plot_data.csv --out outputs/figure3
 python run.py figures --figure 9d --input posted_structural_scores.csv --out outputs/figure_s2
 ```
 
-Run `python code/08_figures/render.py --help` for the remaining aggregate-table interfaces. Binary-outcome display conversion is only to percentage points where specified; coefficients/p-values and model units are unchanged. No p≥0.05 result receives a significance mark.
+Run `python code/08_figures/render.py --help` for the remaining aggregate-table interfaces. Binary-outcome display conversion is only to percentage points where specified; coefficients/p-values and model units are unchanged. Use full-precision p values in coefficient tables. The renderer derives
+significance marks from p values using strict cutoffs of 0.05, 0.01 and
+0.001. An existing `plot_stars` or `p_stars` column must agree, including
+unmarked cells. Leave the p value and mark empty for `N/A_ceiling` rows.
+A mismatch stops the export and identifies the input file and row.
 
 ## Figure1 and geographic SI dependencies
 

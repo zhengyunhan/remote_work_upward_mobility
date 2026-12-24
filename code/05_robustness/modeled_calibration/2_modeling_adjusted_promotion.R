@@ -67,9 +67,8 @@ pick_first_existing <- function(nms, candidates) {
   hit[[1]]
 }
 
-# If prev size bucket not in data, derive from prev_parent_headcount to match your buckets
+# Headcount interval labels. The model reads both entity buckets directly.
 bucketize_headcount <- function(x) {
-  # Return labels consistent with curr_size_bucket labels you showed
   # (1-10, 11-50, 51-200, 201-500, 501-1,000, 1,001-5,000, 5,001-10,000, 10,001+)
   out <- rep(NA_character_, length(x))
   out[!is.na(x) & x >= 1    & x <= 10]    <- "1-10"
@@ -127,10 +126,10 @@ need_vars <- c(
   "curr_size_bucket"  # actual destination seniority is selected below
 )
 
-# candidates for explicit entry seniority col (if it exists, we prefer it)
+# Use recorded seniority at entry.
 seniority_candidates <- c("curr_seniority", "entry_seniority", "seniority", "seniority_level")
 
-# candidates for previous size bucket col (if it exists, we use it; else bucketize prev_parent_headcount)
+# Require the previous entity-level size bucket.
 prev_size_candidates <- c("prev_size_bucket", "prev_parent_size_bucket", "prev_firm_size_bucket")
 
 con <- dbConnect(duckdb::duckdb(), dbdir = ":memory:")
@@ -192,13 +191,11 @@ logi("[Step 3] Constructing entry_seniority, prev_size_bucket, controls, FE fact
 # demotions or transitions spanning several seniority levels.
 dd <- dd %>% mutate(entry_seniority_raw = .data[[sen_col]])
 
-# Prev size bucket: use existing if present; else derive from prev_parent_headcount
+# Match the previous job using its entity-level size bucket.
 if (!is.na(prev_size_col) && prev_size_col %in% names(dd)) {
   dd <- dd %>% mutate(prev_size_bucket = as.character(.data[[prev_size_col]]))
 } else {
-  stopifnot("prev_parent_headcount" %in% names(dd))
-  stop("Entity prev_size_bucket is required; parent fallback is not authorized")
-  logi("  [Check] No prev size bucket: derived from PREVIOUS PARENT headcount. Verify current size bucket uses the same parent-level convention.")
+  stop("Missing required entity-level field prev_size_bucket")
 }
 
 # Normalize variables used in baseline controls / FE

@@ -53,11 +53,8 @@ pick_col <- function(nms, candidates) {
 
 # robust extractor for one-row result CSV
 extract_one_row <- function(df, label, file_tag = "") {
-  if (nrow(df) < 1) stop("Empty result file: ", file_tag)
-  if (nrow(df) > 1) {
-    # keep first row but warn
-    logi("[Warn] %s has %s rows; using first row.", file_tag, nrow(df))
-    df <- df[1, , drop = FALSE]
+  if (nrow(df) != 1L) {
+    stop(sprintf("Expected one row for %s in %s, found %d", label, file_tag, nrow(df)))
   }
 
   nms <- names(df)
@@ -88,12 +85,23 @@ extract_one_row <- function(df, label, file_tag = "") {
     )
   }
 
+  p_raw <- as.numeric(df[[col_p]])
+  if (!is.finite(p_raw) || p_raw < 0 || p_raw > 1) {
+    stop("Invalid p value in ", file_tag)
+  }
+  expected <- if (p_raw < 0.001) "***" else if (p_raw < 0.01) "**" else if (p_raw < 0.05) "*" else ""
+  supplied <- df[[col_star]][[1L]]
+  # readr parses empty, unmarked cells as NA.
+  supplied <- if (is.na(supplied)) "" else trimws(as.character(supplied))
+  if (!identical(supplied, expected)) {
+    stop("Significance mark disagrees with the p value in ", file_tag)
+  }
   out <- tibble(
     outcome_label = label,
     coef  = as.numeric(df[[col_coef]]),
     se    = as.numeric(df[[col_se]]),
-    p     = as.numeric(df[[col_p]]),
-    stars = as.character(df[[col_star]]),
+    p     = p_raw,
+    stars = expected,
     N     = as.numeric(df[[col_N]]),
     ar2   = if (!is.na(col_ar2)) suppressWarnings(as.numeric(df[[col_ar2]])) else NA_real_
   )

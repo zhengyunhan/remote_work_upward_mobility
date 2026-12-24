@@ -245,15 +245,13 @@ cell_mean <- cell_rep %>%
   left_join(cell_N, by = c("job_seniority", "curr_size_bucket")) %>%
   arrange(curr_size_bucket, job_seniority)
 
-# With absorbed FEs, the common intercept is unidentified. For Figure S2 to
-# show wage *levels* (rather than exp(0) = 1 in the reference cell), set ONE
-# common intercept so the weighted mean structural score matches the weighted
-# mean observed log wage. This does not reintroduce cell-specific FEs, and
-# cancels out in all adjusted-promotion changes and binary comparisons.
+# Match the weighted mean structural score to the weighted mean log wage
+# for the employee wage calibration. This common shift cancels in differences
+# and leaves pairwise rankings unchanged.
 plot_anchor <- weighted.mean(dd_cal$log_wage, dd_cal$w) -
   sum(cell_mean$raw_xbeta * cell_mean$sum_w) / sum(cell_mean$sum_w)
 stopifnot(is.finite(plot_anchor))
-logi("  -> Common log-wage level anchor for Figure S2: %.6f (cancels in job-to-job changes)", plot_anchor)
+logi("  -> Common log-wage anchor for employee wage calibration: %.6f (cancels in job-to-job changes)", plot_anchor)
 
 cell_mean <- cell_mean %>%
   transmute(job_seniority, curr_size_bucket,
@@ -291,7 +289,7 @@ logi("  [Saved] sample (exclude FE) -> %s", out_csv_pred)
 note_lines <- c(
   "Calibration method version: structural_FE_subtracted_common_anchor_v1",
   "This run produces a STRUCTURAL wage-space mapping by seniority x employer-size bucket.",
-  "Same calibrated cell scores are used for Figure S2 and Table S10 adjusted outcomes.",
+  "These scores use employee wages. The advertised-salary calibration uses a separate score table.",
   "Calibration model is estimated with occupation, geographic labor-market, and year fixed effects,",
   "Score is X beta with a single common log-wage anchor for plotting absolute wage levels.",
   "The shared anchor equals weighted mean observed log wage minus weighted mean X beta,",

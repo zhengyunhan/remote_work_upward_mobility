@@ -181,7 +181,7 @@ def run(cfg):
        SUM(n_starts*dn_rule_candidate)::DOUBLE/NULLIF(SUM(n_starts) FILTER(WHERE dn_rule_candidate IS NOT NULL),0)
          AS remoteability_mapped_only_candidate,
        COALESCE(SUM(n_starts) FILTER(WHERE dn_rule_candidate IS NOT NULL),0)::DOUBLE/SUM(n_starts) AS mapping_coverage,
-       'PENDING_RESEARCHER_REVIEW_indicator_crosswalk_missingness' AS approval_status
+       'crosswalk_and_missingness_review_pending' AS mapping_review_status
        FROM composition_mapped GROUP BY 1""")
     table('panel', f"""SELECT a.*,b.n_baseline_starts,b.n_parent_employers,
        b.n_null_parent_starts,b.n_nonpositive_parent_starts,
@@ -191,7 +191,7 @@ def run(cfg):
        CASE WHEN a.origin_metro IS NULL OR trim(a.origin_metro)='' THEN 'missing_origin_metro'
             WHEN a.previous_k150 IS NULL OR trim(a.previous_k150)='' THEN 'missing_origin_k150'
             ELSE 'named_origin_key_requires_metro_inventory_review' END AS geographic_status,
-       'NOT_APPROVED_FOR_STEP11B' AS estimation_status
+       'historical_cells_only' AS estimation_status
        FROM transition_cells_all a LEFT JOIN baseline_cells_all b
        ON a.origin_metro=b.origin_metro AND a.previous_k150=b.previous_k150
        LEFT JOIN remoteability r ON a.previous_k150=r.previous_k150""")
@@ -271,7 +271,7 @@ def run(cfg):
          unit='origin prev_metro_area x prev_role_k150 x entry_year',
          outcome_missingness='separate valid sums/counts; no zero filled absent cells',
          exposure_status='Historical exposure summaries; fixed scope and model-input checks are applied during DDD preparation',
-         ready_for_step11b=False, regression_executed=False))
+         model_inputs_finalized=False, regression_executed=False))
     save(Path(cfg['logs'])/'validation.json', dict(status='PASS_INPUT_PREPARATION_CONDITIONAL_EXPOSURES',
          transition_count_conserved=cfg['expected_transitions'], baseline_count_conserved=cfg['expected_baseline'],
          cell_keys_unique=True, lookup_cardinality='many-to-one/no expansion',
